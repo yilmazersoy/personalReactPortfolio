@@ -1,3 +1,5 @@
+import profileImg from "../../../assets/profile.jpg";
+
 export default function ProfilePhoto() {
     return (
         <div className="relative h-48 w-48">
@@ -46,7 +48,7 @@ export default function ProfilePhoto() {
                 }}
             />
             <img
-                src="/src/assets/profile.jpg"
+                src={profileImg}
                 alt="Yılmaz Ersoy"
                 className="relative h-full w-full rounded-full border border-white/10 object-cover"
             />
