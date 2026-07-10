@@ -65,11 +65,26 @@ export default function Hero() {
             </div>
 
             <div className="mx-auto max-w-3xl border-t border-white/10 pt-8 text-center">
-                <p className="font-display text-2xl font-extrabold leading-tight text-ink md:text-3xl">
-                    lorem ipsum dolor
-                    <br />
-                    lorem ipsum dolor.
-                </p>
+                <a
+                    href="././public/YilmazErsoy_FrontendDeveloper_CV.pdf"
+                    download
+                    className="group inline-flex items-center gap-3 rounded-full border-2 border-code px-8 py-3 font-mono text-sm uppercase tracking-widest text-code transition-colors hover:bg-code hover:text-bg"
+                >
+                    CV İndir
+                    <svg
+                        viewBox="0 0 24 24"
+                        className="h-4 w-4 transition-transform group-hover:translate-y-0.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    >
+                        <path d="M12 4v12" />
+                        <path d="M6 12l6 6 6-6" />
+                        <path d="M4 20h16" />
+                    </svg>
+                </a>
             </div>
 
             <div className="mt-10 flex flex-col items-center gap-3">

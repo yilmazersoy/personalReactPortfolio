@@ -1,7 +1,7 @@
 export const services = [
     {
         n: "01",
-        title: "Frontend Mühendisliği",
+        title: "Frontend Geliştirme",
         tag: "React · Next.js · TypeScript",
         desc: "Karmaşık iş gereksinimlerini; React ve TypeScript kullanarak yüksek performanslı, ölçeklenebilir ve sürdürülebilir kurumsal web uygulamalarına dönüştürüyorum.",
     },
