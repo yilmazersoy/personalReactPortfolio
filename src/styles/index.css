@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @theme {
     --color-bg: #141013;
@@ -7,20 +8,29 @@
     --color-ink-muted: #b8a99c;
     --color-code: #ff6b4a;
     --color-design: #ffd166;
+    --color-panel: rgb(20 16 19 / 0.72);
 
     --font-display: "Cabinet Grotesk", sans-serif;
     --font-body: "Inter", sans-serif;
     --font-mono: "JetBrains Mono", monospace;
+    --font-accent: Georgia, serif;
 
-    --animate-marquee: marquee 24s linear infinite;
+    --text-hero: clamp(3.2rem, 11vw, 8.5rem);
+    --text-hero--line-height: 0.85;
+    --text-title: clamp(2.5rem, 8vw, 5.5rem);
+    --text-title--line-height: 1;
+
+    --animate-scroll-dot: scroll-dot 1.6s ease-in-out infinite;
+    --animate-orbit: spin 18s linear infinite;
+    --animate-loader-sweep: loader-sweep 1.4s ease-in-out infinite;
 }
 
-@keyframes marquee {
+@keyframes loader-sweep {
     from {
-        transform: translateX(0);
+        transform: translateX(-100%);
     }
     to {
-        transform: translateX(-50%);
+        transform: translateX(300%);
     }
 }
 
@@ -38,22 +48,19 @@
     }
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    background-color: #141013;
-    color: #fdf6ee;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
 }
 
 ::selection {
-    background: #ff6b4a;
-    color: #141013;
+    background: var(--color-code);
+    color: var(--color-bg);
 }
 
 :focus-visible {
-    outline: 2px solid #ff6b4a;
+    outline: 2px solid var(--color-code);
     outline-offset: 3px;
 }
 
@@ -64,6 +71,5 @@ body {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
     }
 }

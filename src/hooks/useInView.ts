@@ -1,27 +1,27 @@
 import { useEffect, useRef, useState } from "react";
+import { REVEAL_ROOT_MARGIN, REVEAL_THRESHOLD } from "../lib/constants";
+import { useReducedMotion } from "./useReducedMotion";
 
-export function useInView<T extends HTMLElement>(threshold = 0.15) {
+/** True once the element has scrolled into view (immediately when motion is reduced). */
+export function useInView<T extends HTMLElement>(threshold = REVEAL_THRESHOLD) {
     const ref = useRef<T>(null);
-    const [inView, setInView] = useState(() => {
-        if (typeof window === "undefined") return false;
-        return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    });
+    const reducedMotion = useReducedMotion();
+    const [seen, setSeen] = useState(false);
+    const inView = seen || reducedMotion;
 
     useEffect(() => {
         if (inView) return;
         const node = ref.current;
         if (!node) return;
-
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    setInView(true);
+                    setSeen(true);
                     observer.disconnect();
                 }
             },
-            { threshold, rootMargin: "0px 0px -80px 0px" },
+            { threshold, rootMargin: REVEAL_ROOT_MARGIN },
         );
-
         observer.observe(node);
         return () => observer.disconnect();
     }, [threshold, inView]);

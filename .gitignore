@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# personal photos, Blender sources and local tooling output (see portfolio-standards skill)
+images/
+art/blender/textures/
+*.blend
+*.blend1
+.playwright-mcp/
